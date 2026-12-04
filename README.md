@@ -15,6 +15,7 @@
 | 1 | **[BigLetters95](https://github.com/revjmoney/BigLetters95)** | Uppercase governance. Twelve steps to one capital letter. | Pre-release |
 | 2 | **[Quillington's Desktop Companion](https://github.com/revjmoney/quillingtons-desktop-companion)** | Traditional writing expertise. A fountain pen who does not help. Accepts community characters. | Pre-release |
 | 3 | **[Gravity Compliance](https://github.com/revjmoney/gravity-compliance)** | Hemispheric orientation. Your desktop turns upside down until Doris approves Form 180-G. | Pre-release |
+| 4 | **[Recycle Bin Grief Counseling](https://github.com/revjmoney/recycle-bin-grief-counseling)** | Bereavement. Every file you send to the Recycle Bin gets a funeral, a eulogy and a guestbook. | Pre-release |
 | 5 | **[Cursor Registration](https://github.com/revjmoney/cursor-registration)** | Motor pointers. Your mouse pointer is inspected every 500 miles. Lapsed pointers are booted. | Pre-release |
 
 ## Front Desk (installer)
