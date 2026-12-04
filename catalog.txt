@@ -4,3 +4,4 @@
 1|BigLetters95|BigLetters95|Uppercase governance. Twelve steps to one capital letter.|revjmoney/BigLetters95|BigLetters95SP2.exe|/amnesty
 2|Quillington|Quillington's Desktop Companion|Traditional writing expertise. A fountain pen who does not help.|revjmoney/quillingtons-desktop-companion|Quillington.exe
 3|GravityCompliance|Gravity Compliance|Hemispheric orientation. Your desktop turns upside down until Doris approves Form 180-G.|revjmoney/gravity-compliance|GravityCompliance.exe|/forget
+5|CursorRegistration|Cursor Registration|Motor pointers. Your mouse pointer is inspected every 500 miles. Lapsed pointers are booted.|revjmoney/cursor-registration|CursorRegistration.exe|/forget
