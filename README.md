@@ -20,6 +20,7 @@
 | 6 | **[Lost and Found](https://github.com/revjmoney/lost-and-found)** | Lost property. Brings back windows lost on a sleeping or unplugged monitor, with a claim ticket for each. Under investigation for usefulness. | Pre-release |
 | 7 | **[Department of Quiet Hours](https://github.com/revjmoney/department-of-quiet-hours)** | Quiet hours. A weekly timesheet of when each department must keep it down, plus Quiet now. Under investigation for usefulness. | Pre-release |
 | 8 | **[Overtime Authorization](https://github.com/revjmoney/overtime-authorization)** | Overtime. One tray click keeps your PC awake until a render finishes or time runs out. Under investigation for usefulness. | Pre-release |
+| 9 | **[Dispatch Office](https://github.com/revjmoney/dispatch-office)** | Dispatch. A front-desk bell and a delivery slip when a render finishes, a file stops growing, or a program closes or goes quiet. Under investigation for usefulness. | Pre-release |
 | 10 | **[Weights and Measures](https://github.com/revjmoney/weights-and-measures)** | Weights and measures. A ruler and color picker for your screen. Every measurement certified. | Pre-release |
 
 Every program that interrupts on its own honors the Department of Quiet Hours (No. 7). Writing your own department? See the [Quiet Hours protocol](docs/quiet-protocol.md).

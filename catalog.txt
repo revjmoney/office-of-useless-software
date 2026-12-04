@@ -9,4 +9,5 @@
 6|LostAndFound|Lost and Found|Lost property. Brings back windows lost on a sleeping or unplugged monitor, with a claim ticket for each. Under investigation for usefulness.|revjmoney/lost-and-found|LostAndFound.exe|/forget
 7|QuietHours|Department of Quiet Hours|Quiet hours. A weekly timesheet of when each department must keep it down, plus Quiet now.|revjmoney/department-of-quiet-hours|QuietHours.exe|/forget
 8|OvertimeAuthorization|Overtime Authorization|Overtime. One tray click keeps your PC awake until a render finishes or time runs out. Under investigation for usefulness.|revjmoney/overtime-authorization|OvertimeAuthorization.exe|/forget
+9|DispatchOffice|Dispatch Office|Dispatch. A front-desk bell and a delivery slip when a render finishes, a file stops growing, or a program closes or goes quiet. Under investigation for usefulness.|revjmoney/dispatch-office|DispatchOffice.exe|/forget
 10|WeightsAndMeasures|Weights and Measures|Weights and measures. A ruler and color picker for your screen. Every measurement certified.|revjmoney/weights-and-measures|WeightsAndMeasures.exe
