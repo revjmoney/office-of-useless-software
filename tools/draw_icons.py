@@ -250,9 +250,33 @@ def small(im):
 
 
 def ico(im, path):
+    # Written by hand so 16 to 64 are plain bitmaps (Windows Forms reads those for the tray and windows)
+    # and only 128 and 256 are PNG (Explorer's big views), which keeps each exe small.
+    import io, struct
     s16 = small(im)
-    imgs = [im.resize((n, n), Image.NEAREST) for n in (256, 128, 64)] + [s16.resize((48, 48), Image.NEAREST), im, s16]
-    imgs[0].save(path, format="ICO", sizes=[(i.width, i.height) for i in imgs], append_images=imgs[1:])
+    imgs = [s16, im, s16.resize((48, 48), Image.NEAREST)] + [im.resize((n, n), Image.NEAREST) for n in (64, 128, 256)]
+    blobs = []
+    for i in imgs:
+        n = i.width
+        if n >= 128:
+            b = io.BytesIO(); i.save(b, "PNG"); blobs.append(b.getvalue()); continue
+        px = i.load()
+        head = struct.pack("<IiiHHIIiiII", 40, n, n * 2, 1, 32, 0, 0, 0, 0, 0, 0)
+        rows = b"".join(bytes(c for x in range(n) for c in (px[x, y][2], px[x, y][1], px[x, y][0], px[x, y][3])) for y in range(n - 1, -1, -1))
+        stride = ((n + 31) // 32) * 4
+        mask = b""
+        for y in range(n - 1, -1, -1):
+            bits = bytearray(stride)
+            for x in range(n):
+                if px[x, y][3] == 0: bits[x // 8] |= 0x80 >> (x % 8)
+            mask += bytes(bits)
+        blobs.append(head + rows + mask)
+    out = struct.pack("<HHH", 0, 1, len(imgs))
+    off = 6 + 16 * len(imgs)
+    for i, b in zip(imgs, blobs):
+        n = i.width % 256
+        out += struct.pack("<BBBBHHII", n, n, 0, 0, 1, 32, len(b), off); off += len(b)
+    open(path, "wb").write(out + b"".join(blobs))
 
 
 def main():

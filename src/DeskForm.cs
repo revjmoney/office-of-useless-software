@@ -182,7 +182,7 @@ static class Program {
     [STAThread]
     static int Main(string[] args) {
         try { SetProcessDPIAware(); } catch (Exception) { }
-        Application.EnableVisualStyles();
+        Application.EnableVisualStyles(); OfficeIcon.UseForWindows();
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += delegate(object o, ThreadExceptionEventArgs e) { MessageBox.Show("The Front Desk has closed early: " + e.Exception.Message, "Front Desk"); Environment.Exit(1); };
         Desk desk = new Desk(new RealNet(), new RealMachine(null, null, null), Embedded());
