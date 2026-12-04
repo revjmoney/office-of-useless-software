@@ -66,11 +66,14 @@ public class Desk {
         Rows = rows;
     }
     Row MakeRow(Entry e, bool known, Dictionary<string, Row> old) {
-        Row r = new Row(); r.E = e; r.Known = known;
+        // The same Row object is kept for the same program, so a row held by the window never goes stale.
+        Row o, r;
+        bool same = old.TryGetValue(e.Id, out o) && o.E.Repo == e.Repo;
+        if (old.TryGetValue(e.Id, out o)) r = o; else r = new Row();
+        if (!same) { r.Tag = null; r.Latest = null; r.NoRelease = false; }
+        r.E = e; r.Known = known;
         r.Installed = m.RegGet(Key(e.Id), "DisplayVersion");
         r.Boot = r.Installed != null && m.RegGet(RunKey, Prefix + e.Id) != null;
-        Row o;
-        if (old.TryGetValue(e.Id, out o) && o.E.Repo == e.Repo) { r.Tag = o.Tag; r.Latest = o.Latest; r.NoRelease = o.NoRelease; }
         return r;
     }
     Entry FromRegistry(string id) {

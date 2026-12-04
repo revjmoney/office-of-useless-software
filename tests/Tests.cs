@@ -286,6 +286,10 @@ static class Tests {
     }
 
     static void BootTests() {
+        // A row held from before an install still works afterwards (found by the real end-to-end run).
+        Rig h = new Rig(); h.Online(); h.Publish("revjmoney/gravity-compliance", "v0.1.0", "GravityCompliance.exe", GravExe);
+        h.D.Check(); Row held = h.Grav; h.D.Install(held); h.D.SetBoot(held, true);
+        Ok(held.Installed == "0.1.0" && h.M.RegGet(Desk.RunKey, Desk.Prefix + "GravityCompliance") != null && object.ReferenceEquals(held, h.Grav), "held row stays current");
         Rig r = Installed();
         string exe = r.GravDir + @"\GravityCompliance.exe";
         r.D.SetBoot(r.Grav, true);
@@ -367,6 +371,13 @@ static class Tests {
     }
 }
 
+class LocalCatalog : INet {
+    readonly RealNet real = new RealNet(); public List<string> Hops = new List<string>();
+    public string GetText(string url) { if (url == Manifest.Url) return File.ReadAllText("catalog.txt"); Hops.Add(url); return real.GetText(url); }
+    public byte[] GetBytes(string url) { Hops.Add(url); return real.GetBytes(url); }
+    public string Location(string url) { Hops.Add(url); return real.Location(url); }
+}
+
 // Integration pass against the real disk and registry, in a temp folder and a throwaway HKCU key.
 static class Real {
     public static int Run(string[] args) {
@@ -400,6 +411,29 @@ static class Real {
             Console.WriteLine(d.Uninstall("Where"));
             ok(!Directory.Exists(Path.Combine(tmp, "Programs")) && !Directory.Exists(Path.Combine(tmp, @"Start\The Office of Useless Software")), "all files gone");
             ok(m.RegSubKeys(Desk.UninstallKey).Count == 0 && m.RegGet(Desk.RunKey, "OfficeOfUselessSoftware.Where") == null, "registry clean");
+            if (args.Length > 1 && args[1] == "/selfdel") {
+                string dir = Path.Combine(tmp, "Self"), f = Path.Combine(dir, "OfficeFrontDesk.exe");
+                Directory.CreateDirectory(dir); File.Copy(Path.Combine(Environment.SystemDirectory, "where.exe"), f);
+                m.DeleteSelfLater(f, dir); System.Threading.Thread.Sleep(5000);
+                ok(!File.Exists(f) && !Directory.Exists(dir), "hidden cmd removed the copy and its folder");
+            }
+            if (args.Length > 1 && args[1] == "/e2e") {
+                // The real GitHub release, real download hosts; only the catalog comes from the local file (not pushed yet).
+                LocalCatalog net = new LocalCatalog(); RealMachine m2 = new RealMachine(Path.Combine(tmp, "P2"), Path.Combine(tmp, "S2"), reg);
+                Desk d2 = new Desk(net, m2, "");
+                Console.WriteLine(d2.Check());
+                Row g = d2.Find("GravityCompliance");
+                ok(g != null && g.Latest != null && g.CanInstall, "real latest release found: " + (g == null ? "-" : g.Latest));
+                Console.WriteLine(d2.Install(g));
+                string gexe = Path.Combine(tmp, @"P2\GravityCompliance\GravityCompliance.exe");
+                ok(File.Exists(gexe) && Release.Sha256(File.ReadAllBytes(gexe)) == Release.HashFromFile(net.GetBytes(Release.AssetUrl(g.E.Repo, g.Tag, "GravityCompliance.exe.sha256"))), "downloaded exe matches published hash");
+                foreach (string u in net.Hops) ok(Hosts.Allowed(u), "asked only GitHub: " + u);
+                d2.SetBoot(g, true);
+                ok(m2.RegGet(Desk.RunKey, "OfficeOfUselessSoftware.GravityCompliance") != null, "boot value (test key)");
+                using (new FileStream(gexe, FileMode.Open, FileAccess.Read, FileShare.Read)) ok(d2.Uninstall("GravityCompliance").Contains("still at its desk"), "held file refuses uninstall");
+                Console.WriteLine(d2.Uninstall("GravityCompliance"));
+                ok(!Directory.Exists(Path.Combine(tmp, "P2")) && m2.RegSubKeys(Desk.UninstallKey).Count == 0, "clean after uninstall");
+            }
             if (args.Length > 1 && args[1] == "/net") {
                 RealNet net = new RealNet();
                 string loc = net.Location(Release.LatestUrl("cli/cli"));
