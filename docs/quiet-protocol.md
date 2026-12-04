@@ -38,6 +38,7 @@ Rules:
 - **Never** call `new Mutex(..., name)` with these names. That creates the name and makes your own program quiet forever.
 - **Never keep** the opened handle. Open, look, dispose.
 - Any exception means **not quiet** (fail open).
+- Names are case-sensitive: use your Id exactly as it is written in `catalog.txt`.
 - Checking once a second at most is plenty. Put it behind your fake shell so tests can switch quiet on and off.
 
 ## What to do when quiet
@@ -51,8 +52,8 @@ Rules:
 
 ## How the existing programs honor it
 
-- **BigLetters95** only acts when you start it, so it has nothing to silence.
+- **BigLetters95** and **Lost and Found** only act when you start them, so they have nothing to silence.
 - **Quillington's Desktop Companion** falls asleep without a word: no lectures, drips, antics or sounds of his own. Clicking or dragging him still works.
 - **Gravity Compliance** pushes back glitches, downgrades and flips that come due.
 - **Recycle Bin Grief Counseling** records a quiet service at once (no notice, no organ); a state funeral waits.
-- **Cursor Registration** keeps counting miles; inspections wait; the lapse and boot clocks pause; an existing boot is hidden and comes back when quiet ends.
+- **Cursor Registration** keeps counting miles; inspections wait; a grace period does not run down and no boot or citation is issued; an existing boot is hidden and comes back when quiet ends.
