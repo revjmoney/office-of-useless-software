@@ -1,0 +1,6 @@
+# The Office of Useless Software: catalog read by the Front Desk installer.
+# One program per line: No|Id|Name|Department|Repo|Exe|Forget switch (optional)
+# Id is letters and digits only. Exe is the file attached to the program's GitHub Release, next to <Exe>.sha256.
+1|BigLetters95|BigLetters95|Uppercase governance. Twelve steps to one capital letter.|revjmoney/BigLetters95|BigLetters95SP2.exe|/amnesty
+2|Quillington|Quillington's Desktop Companion|Traditional writing expertise. A fountain pen who does not help.|revjmoney/quillingtons-desktop-companion|Quillington.exe
+3|GravityCompliance|Gravity Compliance|Hemispheric orientation. Your desktop turns upside down until Doris approves Form 180-G.|revjmoney/gravity-compliance|GravityCompliance.exe|/forget
