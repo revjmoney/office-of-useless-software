@@ -6,4 +6,5 @@
 3|GravityCompliance|Gravity Compliance|Hemispheric orientation. Your desktop turns upside down until Doris approves Form 180-G.|revjmoney/gravity-compliance|GravityCompliance.exe|/forget
 4|GriefCounseling|Recycle Bin Grief Counseling|Bereavement. Every file you send to the Recycle Bin gets a funeral, a eulogy and a guestbook.|revjmoney/recycle-bin-grief-counseling|GriefCounseling.exe|/forget
 5|CursorRegistration|Cursor Registration|Motor pointers. Your mouse pointer is inspected every 500 miles. Lapsed pointers are booted.|revjmoney/cursor-registration|CursorRegistration.exe|/forget
+8|OvertimeAuthorization|Overtime Authorization|Overtime. One tray click keeps your PC awake until a render finishes or time runs out. Under investigation for usefulness.|revjmoney/overtime-authorization|OvertimeAuthorization.exe|/forget
 10|WeightsAndMeasures|Weights and Measures|Weights and measures. A ruler and color picker for your screen. Every measurement certified.|revjmoney/weights-and-measures|WeightsAndMeasures.exe
